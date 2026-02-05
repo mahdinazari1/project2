@@ -1,4 +1,3 @@
-# project2[project2.c](https://github.com/user-attachments/files/24895371/project2.c)
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -55,7 +54,7 @@ int checkcardpassword(){
             return 0;
         }
     }
-    return 1;
+    return 0;
 }
 
 int checkcardnumber(){
@@ -360,16 +359,16 @@ void checkBalance(){
             for(int i=start;i<transactioncount;i++){
                 switch(transactiontype[i]){
                     case 1:
-                        printf("Deposit: +%d\n",transactions[i]);
+                        printf("Deposit: %d\n",transactions[i]);
                         break;
                     case 2:
-                        printf("Withdrawal: -%d\n",-transactions[i]);
+                        printf("Withdrawal: %d\n",transactions[i]);
                         break;
                     case 3:
-                        printf("Transfer: -%d\n",-transactions[i]);
+                        printf("Transfer: %d\n",transactions[i]);
                         break;
                     case 4:
-                        printf("Recharge: -%d\n",-transactions[i]);
+                        printf("Recharge: %d\n",transactions[i]);
                         break;    
                 }
             }
@@ -444,7 +443,7 @@ void creatAccount(){
         cvv2 = rand()%9000 + 1000;
         expirationmonth = rand()%12+1;
         expirationyear = rand()%10+2025;
-        printf("account created successfully.\n");
+        printf("\naccount created successfully.\n");
         printf("Account status: Active\n");
         currentaccount = 1;
 }
@@ -465,16 +464,15 @@ int main(int argc, char *argv[]) {
     if(c==1){
         strcpy(firstname,"Mahdi");
         strcpy(lastname,"Nazari");
-        strcpy(cardnumber,"6104337768982221");
+        strcpy(cardnumber,"6104337467374151");
         accountID = 623543;
         currentaccount = 1;
         balance = 500000;
-        expirationmonth = 12;
-        expirationyear = 2026;
+        expirationmonth = 10;
+        expirationyear = 2028;
         cvv2 = 3432;
         pin = 1234;  
         
-        printf("Enter your PIN: ");
         if(!checkcardpassword())
             return 0;
             
